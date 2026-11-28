@@ -777,6 +777,20 @@
      <div id="pausedList"></div>
    </div>
 
+   <!-- KARTU BUKTI TRANSFER DITAHAN (MENUNGGU TRANSAKSI COCOK) -->
+   <div id="heldTransfersCard" class="card hidden" style="border-color: #eab308; background: #fefce8;">
+     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+       <div>
+         <h3 style="margin: 0; color: #854d0e;">
+           ⏳ Bukti Transfer Ditahan
+           <span id="heldTransferCountBadge" class="badge-default" style="margin-left: 6px;">0 Ditahan</span>
+         </h3>
+         <small style="color: #713f12;">Otomatis diteruskan ke grup setelah nominal uang masuk tercatat di tabel transaksi</small>
+       </div>
+     </div>
+     <div id="heldTransfersList"></div>
+   </div>
+
    <div class="card">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
        <div>
@@ -1231,6 +1245,57 @@
      <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
        <button type="button" id="btnSaveOffHours">💾 Simpan Pengaturan Luar Jam Kerja</button>
        <small id="offHoursUnsavedHint" style="color: #d97706; font-weight: 600; display: none;">● Perubahan belum disimpan</small>
+     </div>
+   </div>
+
+   <!-- KARTU PENERUSAN PESAN KE GRUP WHATSAPP (MULTI-GRUP & MULTI-TUJUAN) -->
+   <div class="card" style="border-color: #38bdf8;">
+     <div class="header-bar" style="margin-bottom: 0.75rem;">
+       <div>
+         <h2 style="margin: 0;">📨 Penerusan Pesan ke Grup WhatsApp (Multi-Grup &amp; Tujuan)</h2>
+         <small style="color: #64748b;">Pilih beberapa grup WhatsApp untuk berbagai tujuan (Bukti Transfer Terverifikasi, Eskalasi Admin, File Produksi, atau Kata Kunci)</small>
+       </div>
+       <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+         <span id="groupForwardCountPill" class="sync-pill ok">0 Tujuan Grup</span>
+         <button type="button" class="secondary sm" id="btnSyncGroups" onclick="syncWhatsAppGroups(this)">🔄 Muat Daftar Grup WA</button>
+       </div>
+     </div>
+
+     <div class="kw-grid">
+       <div>
+         <label for="groupForwardSelect" style="margin-top: 0;">Pilih Grup WhatsApp Tujuan</label>
+         <select id="groupForwardSelect" onchange="toggleManualGroupJidInput()">
+           <option value="">-- Pilih Grup WhatsApp --</option>
+           <option value="__manual__">✍️ Input JID Grup Manual (@g.us)...</option>
+         </select>
+         <input type="text" id="manualGroupJidInput" class="hidden" placeholder="Contoh: 120363421247004213@g.us" style="margin-top: 6px;" />
+       </div>
+
+       <div>
+         <label for="groupForwardPurposeSelect" style="margin-top: 0;">Tujuan Penerusan Pesan</label>
+         <select id="groupForwardPurposeSelect" onchange="toggleGroupKeywordField()">
+           <option value="transfer_verified">💳 Bukti Transfer Terverifikasi (Tahan s/d Cocok Transaksi)</option>
+           <option value="admin_handover">📥 Eskalasi Chat Butuh Admin</option>
+           <option value="order_production">🖨️ File Cetak / Pesanan Masuk (Produksi)</option>
+           <option value="custom_keyword">🔑 Pesan Mengandung Kata Kunci Tertentu</option>
+           <option value="ai_directory">🤖 Direktori Perintah Admin / AI</option>
+         </select>
+       </div>
+     </div>
+
+     <div id="groupForwardKeywordBox" class="hidden" style="margin-top: 8px;">
+       <label for="groupForwardKeywordsInput" style="margin-top: 0;">Kata Kunci Pemicu (Pisahkan dengan koma)</label>
+       <input type="text" id="groupForwardKeywordsInput" placeholder="Contoh: undangan, revisi, urgent, komplain" />
+     </div>
+
+     <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+       <button type="button" class="edit sm" onclick="addGroupForwardTarget()">+ Tambah Tujuan Grup</button>
+     </div>
+
+     <div id="groupForwardTargetsList" style="margin-top: 12px;">
+       <div style="padding: 12px; text-align: center; color: #64748b; font-size: 0.84rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+         Belum ada grup tujuan yang ditambahkan.
+       </div>
      </div>
    </div>
 
@@ -2370,6 +2435,258 @@ function updateChatSyncLoadingUI(historySyncState = latestHistorySyncState, cfg 
   }
 }
 
+let waGroupsCache = [];
+let groupForwardTargets = [];
+let pendingTransfersCache = [];
+
+const GROUP_PURPOSE_LABELS = {
+  transfer_verified: '💳 Bukti Transfer Terverifikasi (Tahan s/d Cocok Transaksi)',
+  admin_handover: '📥 Eskalasi Chat Butuh Admin',
+  order_production: '🖨️ File Cetak / Pesanan Masuk (Produksi)',
+  custom_keyword: '🔑 Kata Kunci Tertentu',
+  ai_directory: '🤖 Direktori Perintah Admin / AI'
+};
+
+function toggleManualGroupJidInput() {
+  const sel = document.getElementById('groupForwardSelect');
+  const manualInput = document.getElementById('manualGroupJidInput');
+  if (!sel || !manualInput) return;
+  manualInput.classList.toggle('hidden', sel.value !== '__manual__');
+}
+
+function toggleGroupKeywordField() {
+  const purpose = document.getElementById('groupForwardPurposeSelect')?.value || '';
+  const box = document.getElementById('groupForwardKeywordBox');
+  if (box) box.classList.toggle('hidden', purpose !== 'custom_keyword');
+}
+
+function renderGroupSelectorOptions() {
+  const sel = document.getElementById('groupForwardSelect');
+  if (!sel) return;
+  const currentVal = sel.value;
+
+  const opts = ['<option value="">-- Pilih Grup WhatsApp --</option>'];
+  for (const g of waGroupsCache) {
+    const label = g.subject ? `${g.subject} (${g.group_jid})` : g.group_jid;
+    opts.push(`<option value="${escapeHtml(g.group_jid)}">${escapeHtml(label)}</option>`);
+  }
+  opts.push('<option value="__manual__">✍️ Input JID Grup Manual (@g.us)...</option>');
+  sel.innerHTML = opts.join('');
+
+  if (currentVal && Array.from(sel.options).some((o) => o.value === currentVal)) {
+    sel.value = currentVal;
+  }
+  toggleManualGroupJidInput();
+}
+
+function renderGroupForwardTargets() {
+  const container = document.getElementById('groupForwardTargetsList');
+  const pill = document.getElementById('groupForwardCountPill');
+  if (pill) {
+    const activeCount = groupForwardTargets.filter((t) => t.enabled !== false).length;
+    pill.textContent = `${activeCount} Tujuan Grup Aktif`;
+  }
+  if (!container) return;
+
+  if (!groupForwardTargets.length) {
+    container.innerHTML =
+      '<div style="padding: 12px; text-align: center; color: #64748b; font-size: 0.84rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">Belum ada grup tujuan yang ditambahkan.</div>';
+    return;
+  }
+
+  container.innerHTML = groupForwardTargets
+    .map((item, idx) => {
+      const purposeLabel = GROUP_PURPOSE_LABELS[item.purpose] || item.purpose;
+      const isEnabled = item.enabled !== false;
+      const kwHtml =
+        item.purpose === 'custom_keyword' && item.keywords
+          ? `<div style="font-size: 0.78rem; color: #475569; margin-top: 4px;">Kata kunci: <code>${escapeHtml(item.keywords)}</code></div>`
+          : '';
+      return `
+        <div class="rule-item" style="align-items: center; opacity: ${isEnabled ? '1' : '0.6'};">
+          <div style="min-width: 0; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <strong style="font-size: 0.9rem; color: #0f172a;">${escapeHtml(item.group_name || item.group_jid)}</strong>
+              <span class="badge-exact">${escapeHtml(purposeLabel)}</span>
+            </div>
+            <div style="font-size: 0.76rem; color: #64748b; font-family: monospace; margin-top: 2px;">${escapeHtml(item.group_jid)}</div>
+            ${kwHtml}
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; flex-shrink: 0;">
+            <button type="button" class="${isEnabled ? 'secondary' : 'warn'} sm" onclick="toggleGroupForwardTarget(${idx})">
+              ${isEnabled ? 'Aktif' : 'Nonaktif'}
+            </button>
+            <button type="button" class="danger sm" onclick="removeGroupForwardTarget(${idx})">Hapus</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+async function syncWhatsAppGroups(btnEl) {
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Memuat...';
+  }
+  try {
+    const res = await apiFetch('/api/groups/sync', { method: 'POST', timeoutMs: 15000 });
+    waGroupsCache = Array.isArray(res.groups) ? res.groups : [];
+    renderGroupSelectorOptions();
+    alert(`Berhasil memuat ${waGroupsCache.length} grup WhatsApp dari akun ini.`);
+  } catch (err) {
+    alert(`Gagal memuat daftar grup WA: ${err.message}`);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText;
+    }
+  }
+}
+
+async function saveGroupForwardTargetsToServer() {
+  const res = await apiFetch('/api/config', {
+    method: 'POST',
+    body: JSON.stringify({ group_forward_targets: groupForwardTargets })
+  });
+  if (res.botConfig) {
+    latestBotConfig = res.botConfig;
+    groupForwardTargets = Array.isArray(res.botConfig.group_forward_targets)
+      ? res.botConfig.group_forward_targets
+      : groupForwardTargets;
+  }
+  renderGroupForwardTargets();
+}
+
+async function addGroupForwardTarget() {
+  const sel = document.getElementById('groupForwardSelect');
+  const manualInput = document.getElementById('manualGroupJidInput');
+  const purpose = document.getElementById('groupForwardPurposeSelect')?.value || 'transfer_verified';
+  const keywords = (document.getElementById('groupForwardKeywordsInput')?.value || '').trim();
+
+  let groupJid = sel?.value || '';
+  let groupName = '';
+
+  if (groupJid === '__manual__') {
+    groupJid = (manualInput?.value || '').trim();
+    groupName = groupJid;
+  } else if (groupJid) {
+    const found = waGroupsCache.find((g) => g.group_jid === groupJid);
+    groupName = found?.subject || groupJid;
+  }
+
+  if (!groupJid || !groupJid.endsWith('@g.us')) {
+    alert('Pilih grup WhatsApp dari daftar atau masukkan JID grup valid yang berakhiran @g.us.');
+    return;
+  }
+
+  if (purpose === 'custom_keyword' && !keywords) {
+    alert('Masukkan minimal satu kata kunci pemicu untuk tujuan kata kunci tertentu.');
+    return;
+  }
+
+  // Cegah duplikasi grup + tujuan yang sama persis
+  const exists = groupForwardTargets.some(
+    (t) => t.group_jid === groupJid && t.purpose === purpose && (t.keywords || '') === keywords
+  );
+  if (exists) {
+    alert('Grup dengan tujuan dan pengaturan yang sama sudah ada dalam daftar.');
+    return;
+  }
+
+  groupForwardTargets.push({
+    id: `gf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    group_jid: groupJid,
+    group_name: groupName,
+    purpose,
+    keywords: purpose === 'custom_keyword' ? keywords : '',
+    enabled: true
+  });
+
+  try {
+    await saveGroupForwardTargetsToServer();
+    if (manualInput) manualInput.value = '';
+    const kwInput = document.getElementById('groupForwardKeywordsInput');
+    if (kwInput) kwInput.value = '';
+  } catch (err) {
+    alert(`Gagal menyimpan tujuan grup: ${err.message}`);
+  }
+}
+
+async function toggleGroupForwardTarget(index) {
+  if (!groupForwardTargets[index]) return;
+  groupForwardTargets[index].enabled = groupForwardTargets[index].enabled === false;
+  try {
+    await saveGroupForwardTargetsToServer();
+  } catch (err) {
+    alert(`Gagal mengubah status grup: ${err.message}`);
+  }
+}
+
+async function removeGroupForwardTarget(index) {
+  if (!groupForwardTargets[index]) return;
+  groupForwardTargets.splice(index, 1);
+  try {
+    await saveGroupForwardTargetsToServer();
+  } catch (err) {
+    alert(`Gagal menghapus tujuan grup: ${err.message}`);
+  }
+}
+
+function renderHeldTransfersCard(list) {
+  pendingTransfersCache = Array.isArray(list) ? list : [];
+  const card = document.getElementById('heldTransfersCard');
+  const badge = document.getElementById('heldTransferCountBadge');
+  const container = document.getElementById('heldTransfersList');
+  if (!card || !container) return;
+
+  if (pendingTransfersCache.length === 0) {
+    card.classList.add('hidden');
+    return;
+  }
+
+  card.classList.remove('hidden');
+  if (badge) badge.textContent = `${pendingTransfersCache.length} Ditahan`;
+
+  container.innerHTML = pendingTransfersCache
+    .map((item) => {
+      const nominalStr =
+        Number(item.detected_nominal || 0) > 0
+          ? `Rp ${Number(item.detected_nominal).toLocaleString('id-ID')}`
+          : 'Nominal tidak terbaca';
+      const timeStr = item.proof_time_ms ? formatWitaTime(item.proof_time_ms) : '-';
+      return `
+        <div class="paused-item" style="border-color: #fde047; background: #ffffff;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">
+              ${escapeHtml(item.sender_name || 'Pelanggan')} (+${escapeHtml(item.sender_number)}) —
+              <span style="color: #b45309;">${escapeHtml(nominalStr)}</span>
+            </div>
+            <div style="font-size: 0.78rem; color: #475569; margin-top: 2px;">
+              Rekening Tujuan: <strong>${escapeHtml(item.matched_account_label || '-')}</strong> • Kirim pukul ${escapeHtml(timeStr)} WITA
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            ${item.media_url ? `<a href="${escapeHtml(SERVER_URL + item.media_url)}" target="_blank" class="wa-media-btn">🖼️ Lihat Bukti</a>` : ''}
+            <button type="button" class="danger sm" onclick="cancelHeldTransfer(${Number(item.id)})">Batalkan</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+async function cancelHeldTransfer(id) {
+  if (!confirm('Batalkan penahanan bukti transfer ini? Bukti transfer tidak akan dikirim otomatis ke grup.')) return;
+  try {
+    await apiFetch(`/api/pending-transfers/${id}`, { method: 'DELETE' });
+    await pollState(true);
+  } catch (err) {
+    alert(`Gagal membatalkan bukti transfer: ${err.message}`);
+  }
+}
+
 let isPolling = false;
 let consecutivePollFailures = 0;
 
@@ -2417,7 +2734,7 @@ async function pollState(force = false) {
       }
     }
 
-   document.getElementById('toggleActive').checked = Boolean(cfg.enabled);
+    document.getElementById('toggleActive').checked = Boolean(cfg.enabled);
     const assistPolicy = cfg.admin_assist_policy || (cfg.admin_mode_assist ? 'rules_only' : 'off');
     document.getElementById('adminAssistActiveBadge').classList.toggle('hidden', assistPolicy === 'off');
 
@@ -2432,6 +2749,16 @@ async function pollState(force = false) {
     populateOffHoursForm(cfg);
     populateExcludedForm(cfg);
 
+    // Sinkronisasi daftar grup WhatsApp & aturan multi-grup tujuan
+    waGroupsCache = Array.isArray(data.groups) ? data.groups : [];
+    if (document.activeElement?.id !== 'groupForwardSelect') {
+      renderGroupSelectorOptions();
+    }
+    groupForwardTargets = Array.isArray(cfg?.group_forward_targets)
+      ? cfg.group_forward_targets
+      : [];
+    renderGroupForwardTargets();
+
     // Pasang & perbarui koneksi otomatis Tab Data Toko -> Auto-Reply Manual, AI, Luar Jam Kerja & Broadcast
     mountStoreVarToolbar('replyInput', 'ruleReplyLivePreview');
     mountStoreVarToolbar('followupReplyInput', 'followupReplyLivePreview');
@@ -2445,6 +2772,7 @@ async function pollState(force = false) {
     refreshAllStoreLivePreviews();
 
     renderAdminQueue(data.adminQueue || []);
+    renderHeldTransfersCard(data.pendingTransfers || []);
     renderGroupedWhatsAppView();
 
     bcCampaignsCache = data.broadcasts || [];
