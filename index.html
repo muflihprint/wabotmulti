@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WhatsApp Auto-Reply & Broadcast Dashboard (Multi-Akun) — Muflih Print</title>
 <style>
- body { font-family: system-ui, -apple-system, sans-serif; max-width: 1080px; margin: 1.25rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+ body { font-family: system-ui, -apple-system, sans-serif; max-width: 1280px; margin: 1.25rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
  .card.editing-highlight { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
  .hidden { display: none !important; }
@@ -307,6 +307,123 @@
  .tab-badge.green { background: #16a34a; }
  @media (max-width: 760px) { .tab-nav { grid-template-columns: repeat(2, 1fr); top: 6px; } }
 
+ /* LAYOUT 2 KOLOM & SIDEBAR SUB-FITUR PER TAB */
+ .dashboard-split-layout {
+   display: grid;
+   grid-template-columns: 250px minmax(0, 1fr);
+   gap: 16px;
+   align-items: start;
+ }
+ .feature-sidebar {
+   position: sticky;
+   top: 68px;
+   background: #ffffff;
+   border: 1px solid #e2e8f0;
+   border-radius: 12px;
+   padding: 10px;
+   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+ }
+ .feature-sidebar-title {
+   font-size: 0.72rem;
+   font-weight: 800;
+   text-transform: uppercase;
+   letter-spacing: 0.04em;
+   color: #64748b;
+   padding: 4px 8px 8px 8px;
+   border-bottom: 1px solid #f1f5f9;
+   margin-bottom: 8px;
+ }
+ .feature-sidebar-list {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+ }
+ .feature-side-btn {
+   width: 100%;
+   background: transparent;
+   color: #334155;
+   border: 1px solid transparent;
+   border-radius: 8px;
+   padding: 9px 10px;
+   font-size: 0.82rem;
+   font-weight: 600;
+   text-align: left;
+   justify-content: space-between;
+   gap: 8px;
+   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+ }
+ .feature-side-btn:hover {
+   background: #f8fafc;
+   color: #0f172a;
+   border-color: #e2e8f0;
+ }
+ .feature-side-btn.active {
+   background: #f0fdf4;
+   color: #15803d;
+   border-color: #86efac;
+   font-weight: 700;
+ }
+ .feature-side-btn-label {
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   min-width: 0;
+   overflow: hidden;
+   text-overflow: ellipsis;
+ }
+ .feature-side-badge {
+   font-size: 0.68rem;
+   font-weight: 800;
+   padding: 2px 7px;
+   border-radius: 999px;
+   background: #e2e8f0;
+   color: #334155;
+   flex-shrink: 0;
+ }
+ .feature-side-btn.active .feature-side-badge {
+   background: #dcfce7;
+   color: #15803d;
+ }
+ .feature-side-badge.warn {
+   background: #fef3c7;
+   color: #b45309;
+ }
+ .feature-side-badge.danger {
+   background: #fee2e2;
+   color: #b91c1c;
+ }
+ .feature-main-content {
+   min-width: 0;
+ }
+ @media (max-width: 768px) {
+   .dashboard-split-layout {
+     grid-template-columns: 1fr;
+     gap: 10px;
+   }
+   .feature-sidebar {
+     position: static;
+     display: flex;
+     overflow-x: auto;
+     gap: 6px;
+     padding: 8px;
+     -webkit-overflow-scrolling: touch;
+   }
+   .feature-sidebar-title {
+     display: none;
+   }
+   .feature-sidebar-list {
+     flex-direction: row;
+     flex-wrap: nowrap;
+     gap: 6px;
+   }
+   .feature-side-btn {
+     width: auto;
+     white-space: nowrap;
+     flex-shrink: 0;
+     padding: 7px 11px;
+     font-size: 0.79rem;
+   }
+ }
  .ai-mode-info { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; line-height: 1.45; border: 1px solid #ddd6fe; background: #faf5ff; color: #4c1d95; }
  .ai-mode-info.off { border-color: #e2e8f0; background: #f8fafc; color: #334155; }
 
@@ -452,7 +569,8 @@
    flex: 1;
  }
 
- .wa-shell { display: grid; grid-template-columns: 300px 1fr; height: 540px; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff; }
+ /* SESUDAH */
+.wa-shell { display: grid; grid-template-columns: 300px 1fr; height: 1500px; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff; }
  .wa-sidebar { display: flex; flex-direction: column; border-right: 1px solid #e2e8f0; background: #ffffff; min-height: 0; }
  .wa-search-bar { padding: 8px 10px; background: #f0f2f5; border-bottom: 1px solid #e2e8f0; }
  .wa-search-bar input { margin-top: 0; padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; border: 1px solid #cbd5e1; background: #fff; }
@@ -582,8 +700,9 @@
    color: #15803d;
  }
 
- @media (max-width: 680px) {
-   .wa-shell { grid-template-columns: 1fr; height: 500px; }
+ /* SESUDAH */
+@media (max-width: 680px) {
+  .wa-shell { grid-template-columns: 1fr; height: 850px; }
    .wa-shell:not(.mobile-thread-open) .wa-chat-panel { display: none; }
    .wa-shell.mobile-thread-open .wa-sidebar { display: none; }
    .wa-back-btn { display: inline-flex; }
@@ -701,6 +820,7 @@
   </div>
 </div>
 
+
 <!-- BAR PEMILIH & PENGELOLA AKUN WA (MULTI-SESSION) -->
 <div class="account-switcher-bar">
   <div class="account-select-wrap">
@@ -709,10 +829,12 @@
       <option value="bot_utama">Muflih Print Utama (bot_utama)</option>
     </select>
     <span id="accountStatusPill" class="sync-pill">Memeriksa...</span>
+    <span id="sbAccountPill" class="sync-pill">Supabase: Default</span>
   </div>
   <div class="account-actions-wrap">
     <button type="button" class="sm" onclick="openAccountModal('create')">+ Tambah Akun WA</button>
     <button type="button" class="edit sm" onclick="openAccountModal('rename')">✏️ Ubah Nama</button>
+    <button type="button" class="teal-btn sm" onclick="openSupabaseAccountModal()">🗄️ Atur Supabase</button>
     <button type="button" id="btnDeleteAccount" class="danger sm hidden" onclick="deleteCurrentAccount()">🗑️ Hapus Akun</button>
   </div>
 </div>
@@ -760,9 +882,30 @@
    </button>
  </nav>
 
+ <div id="dashboardSplitLayout" class="dashboard-split-layout">
+   <aside id="featureSidebar" class="feature-sidebar" aria-label="Navigasi Sub-Fitur Tab">
+     <div id="featureSidebarTitle" class="feature-sidebar-title">Sub-Fitur Aktif</div>
+     <div id="featureSidebarList" class="feature-sidebar-list">
+       <button type="button" class="feature-side-btn active" data-target="chat-history">
+         <span class="feature-side-btn-label">💬 Riwayat Chat</span>
+         <span class="feature-side-badge">Semua</span>
+       </button>
+       <button type="button" class="feature-side-btn" data-target="chat-queue">
+         <span class="feature-side-btn-label">📥 Antrean Admin</span>
+         <span class="feature-side-badge danger">0</span>
+       </button>
+       <button type="button" class="feature-side-btn" data-target="chat-transfers">
+         <span class="feature-side-btn-label">⏳ Bukti Transfer</span>
+         <span class="feature-side-badge warn">0</span>
+       </button>
+     </div>
+   </aside>
+
+   <main id="featureMainContent" class="feature-main-content">
+
  <!-- TAB 1: CHAT & ANTREAN ADMIN -->
  <div id="tab-chat" class="tab-pane">
-   <div id="pausedCard" class="card hidden" style="border-color: #fb923c;">
+   <div id="pausedCard" class="card hidden" data-feature="chat-queue" style="border-color: #fb923c;">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
        <div>
          <h3 style="margin: 0; color: #c2410c;">
@@ -778,7 +921,7 @@
    </div>
 
    <!-- KARTU BUKTI TRANSFER DITAHAN (MENUNGGU TRANSAKSI COCOK) -->
-   <div id="heldTransfersCard" class="card hidden" style="border-color: #eab308; background: #fefce8;">
+   <div id="heldTransfersCard" class="card hidden" data-feature="chat-transfers" style="border-color: #eab308; background: #fefce8;">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
        <div>
          <h3 style="margin: 0; color: #854d0e;">
@@ -791,7 +934,7 @@
      <div id="heldTransfersList"></div>
    </div>
 
-   <div class="card">
+   <div class="card" data-feature="chat-history">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
        <div>
          <h2 style="margin: 0;">💬 Riwayat Chat WhatsApp (Per Nomor)</h2>
@@ -867,7 +1010,7 @@
 
  <!-- TAB 2: BROADCAST PESAN (ANTI-SPAM) -->
  <div id="tab-broadcast" class="tab-pane hidden">
-   <div class="card" style="border-color: #86efac;">
+   <div class="card" data-feature="bc-create" style="border-color: #86efac;">
      <div class="header-bar" style="margin-bottom: 0.75rem;">
        <div>
          <h2 style="margin: 0;">📣 Broadcast Pesan (Anti-Spam)</h2>
@@ -947,7 +1090,7 @@
      </div>
    </div>
 
-   <div class="card">
+   <div class="card" data-feature="bc-history">
      <div class="header-bar" style="margin-bottom: 0.9rem;">
        <div>
          <h3 style="margin: 0;">📋 Daftar & Riwayat Broadcast</h3>
@@ -1000,7 +1143,7 @@
  <!-- TAB 3: PENGATURAN AUTO-REPLY & AI -->
  <div id="tab-autoreply" class="tab-pane hidden">
    <!-- BAR EKSPOR & IMPORT ATURAN AI / MANUAL -->
-   <div class="card" style="border-color: #93c5fd; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
+   <div class="card" data-feature="ar-backup" style="border-color: #93c5fd; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
        <div>
          <h3 style="margin: 0; color: #1e3a8a; font-size: 0.98rem;">📦 Backup, Ekspor &amp; Import Aturan Auto-Reply (AI &amp; Manual)</h3>
@@ -1014,7 +1157,7 @@
    </div>
 
   
-  <div class="card" style="border-color: #c4b5fd;">
+  <div class="card" data-feature="ar-ai" style="border-color: #c4b5fd;">
      <div class="header-bar" style="margin-bottom: 0.75rem;">
        <div>
          <h2 style="margin: 0;">🧠 Peran Bot &amp; Pengaturan Prompt AI (100% di Browser)</h2>
@@ -1201,7 +1344,52 @@
      </div>
    </div>
    
-   <div class="card" style="border-color: #a5b4fc;">
+   <!-- KARTU CATATAN KAKI IDENTITAS BOT -->
+   <div class="card" data-feature="ar-footer" style="border-color: #86efac;">
+     <div class="header-bar" style="margin-bottom: 0.75rem;">
+       <div>
+         <h2 style="margin: 0;">🏷️ Catatan Kaki Balasan Bot (Info Bot vs Admin)</h2>
+         <small style="color: #64748b;">Menambahkan keterangan di bagian bawah setiap chat yang dibalas otomatis oleh bot agar pelanggan tahu sedang berinteraksi dengan bot atau admin langsung</small>
+       </div>
+       <span id="botFooterLiveStatusPill" class="sync-pill">⚪ Nonaktif</span>
+     </div>
+
+     <label style="display: flex; align-items: center; gap: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-top: 0;">
+       <input type="checkbox" id="botFooterEnabledCheck" onchange="markBotFooterDirty(); updateBotFooterLivePill();" />
+       <span><strong>Aktifkan Catatan Kaki</strong> pada setiap balasan otomatis bot/AI ke pelanggan</span>
+     </label>
+
+     <div id="botFooterFieldsBox" class="hidden" style="margin-top: 10px;">
+       <label for="botFooterPresetSelect" style="margin-top: 0;">✨ Pilih Contoh Template Catatan Kaki</label>
+       <div style="display: flex; gap: 6px; margin-top: 4px;">
+         <select id="botFooterPresetSelect" style="margin-top: 0;">
+           <option value="handover_hint">1. Informatif + Panduan Hubungi Admin (Disarankan)</option>
+           <option value="short_badge">2. Singkat / Minimalis</option>
+           <option value="role_badge">3. Menampilkan Peran Bot &amp; Nama Toko</option>
+         </select>
+         <button type="button" class="secondary sm" onclick="applyBotFooterPreset()" style="white-space: nowrap;">Terapkan</button>
+       </div>
+
+       <label for="botFooterTextInput">Teks Catatan Kaki Bot</label>
+       <textarea
+         id="botFooterTextInput"
+         rows="2"
+         oninput="markBotFooterDirty()"
+         placeholder="🤖 _Pesan ini dibalas otomatis oleh Bot {nama_toko}. Ketik *4* jika ingin terhubung langsung dengan Admin._"
+       ></textarea>
+       <div class="var-hint">
+         Catatan kaki otomatis ditambahkan di baris paling bawah balasan bot (tidak muncul saat Admin membalas langsung dari WhatsApp).
+       </div>
+     </div>
+
+     <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+       <button type="button" id="btnSaveBotFooter" onclick="saveBotFooterConfig(this)">💾 Simpan Catatan Kaki Bot</button>
+       <small id="botFooterUnsavedHint" style="color: #d97706; font-weight: 600; display: none;">● Perubahan belum disimpan</small>
+     </div>
+   </div>
+
+
+   <div class="card" data-feature="ar-offhours" style="border-color: #a5b4fc;">
      <div class="header-bar" style="margin-bottom: 0.75rem;">
        <div>
          <h2 style="margin: 0;">🌙 Balasan Khusus di Luar Jam Kerja</h2>
@@ -1249,7 +1437,7 @@
    </div>
 
    <!-- KARTU PENERUSAN PESAN KE GRUP WHATSAPP (MULTI-GRUP & MULTI-TUJUAN) -->
-   <div class="card" style="border-color: #38bdf8;">
+   <div class="card" data-feature="ar-groups" style="border-color: #38bdf8;">
      <div class="header-bar" style="margin-bottom: 0.75rem;">
        <div>
          <h2 style="margin: 0;">📨 Penerusan Pesan ke Grup WhatsApp (Multi-Grup &amp; Tujuan)</h2>
@@ -1299,7 +1487,7 @@
      </div>
    </div>
 
-   <div class="card" style="border-color: #fca5a5;">
+   <div class="card" data-feature="ar-excluded" style="border-color: #fca5a5;">
      <div class="header-bar" style="margin-bottom: 0.75rem;">
        <div>
          <h2 style="margin: 0;">🚫 Daftar Kontak WA Dikecualikan (Bypass Auto-Reply)</h2>
@@ -1321,7 +1509,7 @@
      </div>
    </div>
 
-   <div id="ruleFormCard" class="card">
+   <div id="ruleFormCard" class="card" data-feature="ar-rule-form">
      <div class="header-bar">
        <div>
          <h2 style="margin: 0;">🤖 Aturan & Referensi Pesan Auto-Reply</h2>
@@ -1402,7 +1590,7 @@
      </div>
    </div>
 
-   <div class="card">
+   <div class="card" data-feature="ar-rule-list">
      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
        <h3 style="margin: 0;">Daftar Format Balasan Aktif</h3>
        <span id="rulesTotalPill" class="sync-pill">0 Aturan</span>
@@ -1413,7 +1601,7 @@
 
  <!-- TAB 4: DATA TOKO / USAHA PER AKUN WA -->
  <div id="tab-store" class="tab-pane hidden">
-   <div class="card" style="border-color: #5eead4;">
+   <div class="card" data-feature="store-profile" style="border-color: #5eead4;">
      <div class="header-bar" style="margin-bottom: 0.85rem;">
        <div>
          <h2 id="storeTabHeading" style="margin: 0;">🏪 Data Toko / Usaha — Muflih Print Utama</h2>
@@ -1455,10 +1643,16 @@
        <button type="button" class="secondary sm" onclick="openStoreMapsPreview()" title="Buka link Google Maps di tab baru">🗺️ Cek Maps</button>
      </div>
 
-     <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px; margin-top: 12px;">
-       <div style="font-weight: 800; font-size: 0.88rem; color: #0f766e; margin-bottom: 4px;">
-         🏦 Data Rekening Toko (Filter Bukti Transfer ke Grup)
-       </div>
+     <div class="var-hint" style="margin-top: 8px;">
+       Variabel otomatis yang terhubung langsung ke Auto-Reply &amp; Broadcast akun ini:
+       <code>{nama_toko}</code>, <code>{nama_admin}</code>, <code>{wa_toko}</code>, <code>{web_toko}</code>, <code>{alamat_toko}</code>, <code>{maps_toko}</code>.
+     </div>
+   </div>
+
+   <div class="card" data-feature="store-bank" style="border-color: #99f6e4; background: #f0fdfa;">
+     <div style="font-weight: 800; font-size: 0.95rem; color: #0f766e; margin-bottom: 4px;">
+       🏦 Data Rekening Toko (Filter Bukti Transfer ke Grup)
+     </div>
        <small style="color: #475569; display: block; margin-bottom: 8px;">
          Hanya bukti transfer yang <strong>Nama Penerima</strong> dan <strong>Nomor Rekening</strong>-nya cocok dengan data di bawah ini yang diteruskan ke grup WhatsApp.
        </small>
@@ -1479,15 +1673,11 @@
        </div>
 
        <label for="storeExtraAccountsInput">Rekening Tambahan Opsional (1 per baris: <code>Bank | NoRek | Atas Nama</code>)</label>
-       <textarea id="storeExtraAccountsInput" rows="2" placeholder="Contoh: BRI | 123456789012345 | MAULVI DZIBYAN SYAIB" oninput="markStoreFormDirty(); renderStorePreview();"></textarea>
-     </div>
+     <textarea id="storeExtraAccountsInput" rows="2" placeholder="Contoh: BRI | 123456789012345 | MAULVI DZIBYAN SYAIB" oninput="markStoreFormDirty(); renderStorePreview();"></textarea>
+   </div>
 
-     <div class="var-hint" style="margin-top: 8px;">
-       Variabel otomatis yang terhubung langsung ke Auto-Reply &amp; Broadcast akun ini:
-       <code>{nama_toko}</code>, <code>{nama_admin}</code>, <code>{wa_toko}</code>, <code>{web_toko}</code>, <code>{alamat_toko}</code>, <code>{maps_toko}</code>.
-     </div>
-
-     <div class="store-summary-card">
+   <div class="card" data-feature="store-preview" style="border-color: #5eead4;">
+     <div class="store-summary-card" style="margin-top: 0;">
        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
          <strong style="font-size: 0.86rem; color: #0f766e;">📋 Pratinjau Kartu Informasi Toko (Siap Kirim WA / Referensi AI)</strong>
          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -1524,7 +1714,7 @@
        </div>
      </div>
 
-     <div class="kpi-grid">
+     <div class="kpi-grid" data-feature="rep-kpi">
        <div class="kpi-box">
          <div class="kpi-label">Chat Masuk (Sesi Nomor)</div>
          <div id="kpiUniqueChats" class="kpi-value">0</div>
@@ -1547,7 +1737,7 @@
        </div>
      </div>
 
-     <div class="report-split">
+     <div class="report-split" data-feature="rep-detail">
        <div class="sub-panel">
          <h4>
            <span>⏱️ Durasi Balas Chat</span>
@@ -1578,6 +1768,8 @@
        </div>
      </div>
    </div>
+ </div>
+ </main>
  </div>
 
 </div>
@@ -1711,6 +1903,55 @@
   </div>
 </div>
 
+<!-- MODAL PENGATURAN SUPABASE PER AKUN WA -->
+<div id="supabaseAccountModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeSupabaseAccountModal()">
+  <div class="modal-box" style="max-width: 500px;" role="dialog" aria-modal="true" aria-labelledby="sbModalTitle">
+    <div class="modal-header">
+      <div>
+        <h3 id="sbModalTitle" style="margin: 0; font-size: 1.02rem; color: #0f172a;">🗄️ Pengaturan Supabase Akun WA</h3>
+        <small id="sbModalSub" style="color: #64748b;">Konfigurasi Supabase khusus untuk akun WA yang sedang aktif</small>
+      </div>
+      <button type="button" class="secondary sm" onclick="closeSupabaseAccountModal()" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body" style="background: #ffffff; padding: 14px 16px;">
+      <label for="sbUrlInput" style="margin-top: 0;">Supabase Project URL</label>
+      <input type="url" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+
+      <label for="sbAnonKeyInput">Supabase Anon / Publishable Key</label>
+      <div class="key-input-row">
+        <input type="password" id="sbAnonKeyInput" placeholder="sb_publishable_... atau eyJhbGci..." />
+        <button type="button" class="key-toggle-btn" onclick="toggleSecretInput('sbAnonKeyInput', this)" title="Tampilkan/Sembunyikan">👁️</button>
+      </div>
+
+      <div class="kw-grid">
+        <div>
+          <label for="sbEndpointIdInput">Endpoint ID (Tabel <code>wa_server_endpoint</code>)</label>
+          <input type="text" id="sbEndpointIdInput" placeholder="Contoh: utama atau bot_2" />
+        </div>
+        <div>
+          <label for="sbApiSecretInput">API Secret Server Akun Ini (Opsional)</label>
+          <div class="key-input-row">
+            <input type="password" id="sbApiSecretInput" placeholder="Kosong = pakai API_SECRET utama" />
+            <button type="button" class="key-toggle-btn" onclick="toggleSecretInput('sbApiSecretInput', this)" title="Tampilkan/Sembunyikan">👁️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="var-hint" style="margin-top: 8px;">
+        • Kosongkan field di atas jika akun WA ini memakai konfigurasi default dari <code>dashboard-config.js</code>.<br>
+        • Perubahan otomatis disimpan per akun WA dan langsung memperbarui koneksi server laptop.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="danger sm" onclick="resetSupabaseAccountSettings()">🔄 Reset ke Default</button>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="secondary sm" onclick="closeSupabaseAccountModal()">Batal</button>
+        <button type="button" id="btnSaveSupabaseModal" class="teal-btn sm" onclick="saveSupabaseAccountSettings()">💾 Simpan &amp; Hubungkan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL PILIH KONTAK UNTUK PENGECUALIAN AUTO-REPLY -->
 <div id="excludedContactModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeExcludedContactModal()">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="excludedModalTitle">
@@ -1781,37 +2022,140 @@ const STORAGE_SECRET_KEY = 'wa_local_server_secret';
 const ACTIVE_TAB_KEY = 'wa_dashboard_active_tab';
 const ACTIVE_BOT_KEY = 'wa_dashboard_active_bot_id';
 const STORE_CACHE_PREFIX = 'wa_store_profile_';
+const SUPABASE_CACHE_PREFIX = 'wa_supabase_cfg_';
 
-// Kunci Supabase anon/publishable adalah konfigurasi publik. Jangan pernah
-// menaruh SUPABASE_SERVICE_ROLE_KEY atau API_SECRET di file dashboard ini.
 const DASHBOARD_CONFIG = window.WA_DASHBOARD_CONFIG || {};
-const SUPABASE_URL = String(DASHBOARD_CONFIG.supabaseUrl || '').trim().replace(/\/+$/, '');
-const SUPABASE_ANON_KEY = String(DASHBOARD_CONFIG.supabaseAnonKey || '').trim();
-const SUPABASE_ENDPOINT_ID = String(DASHBOARD_CONFIG.endpointId || 'utama').trim() || 'utama';
-const SUPABASE_ENDPOINT_URL = SUPABASE_URL
-  ? `${SUPABASE_URL}/rest/v1/wa_server_endpoint?id=eq.${encodeURIComponent(SUPABASE_ENDPOINT_ID)}&select=tunnel_url`
-  : '';
+const DEFAULT_SUPABASE_URL = String(DASHBOARD_CONFIG.supabaseUrl || '').trim().replace(/\/+$/, '');
+const DEFAULT_SUPABASE_ANON_KEY = String(DASHBOARD_CONFIG.supabaseAnonKey || '').trim();
+const DEFAULT_SUPABASE_ENDPOINT_ID = String(DASHBOARD_CONFIG.endpointId || 'utama').trim() || 'utama';
 
-let SERVER_URL = localStorage.getItem(STORAGE_URL_KEY) ||
-  ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? window.location.origin : '');
-// API_SECRET hanya disimpan di sessionStorage dan tidak pernah ditanam di source.
-try { localStorage.removeItem(STORAGE_SECRET_KEY); } catch (_) {}
-let SERVER_SECRET = sessionStorage.getItem(STORAGE_SECRET_KEY) || '';
-let secretPromptCancelled = false;
+// Hapus sisa API_SECRET lama di localStorage demi keamanan
+try {
+  Object.keys(localStorage).forEach((k) => {
+    if (k === STORAGE_SECRET_KEY || k.startsWith(`${STORAGE_SECRET_KEY}_`)) {
+      localStorage.removeItem(k);
+    }
+  });
+} catch (_) {}
+
 let ACTIVE_BOT_ID = localStorage.getItem(ACTIVE_BOT_KEY) || 'bot_utama';
+let secretPromptCancelled = false;
+
+function getAccountSupabaseConfig(botId = ACTIVE_BOT_ID) {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(`${SUPABASE_CACHE_PREFIX}${botId}`) || '{}');
+  } catch (_) {}
+
+  // Mendukung juga konfigurasi opsional per akun di dashboard-config.js (DASHBOARD_CONFIG.accounts[botId])
+  const presetAcc = (DASHBOARD_CONFIG.accounts && DASHBOARD_CONFIG.accounts[botId]) || {};
+
+  const supabaseUrl = String(saved.supabaseUrl || presetAcc.supabaseUrl || DEFAULT_SUPABASE_URL)
+    .trim()
+    .replace(/\/+$/, '');
+  const supabaseAnonKey = String(saved.supabaseAnonKey || presetAcc.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY).trim();
+  const endpointId = String(saved.endpointId || presetAcc.endpointId || DEFAULT_SUPABASE_ENDPOINT_ID).trim() || 'utama';
+
+  const isCustom =
+    supabaseUrl !== DEFAULT_SUPABASE_URL ||
+    supabaseAnonKey !== DEFAULT_SUPABASE_ANON_KEY ||
+    endpointId !== DEFAULT_SUPABASE_ENDPOINT_ID;
+
+  const endpointUrl = supabaseUrl
+    ? `${supabaseUrl}/rest/v1/wa_server_endpoint?id=eq.${encodeURIComponent(endpointId)}&select=tunnel_url`
+    : '';
+
+  return { supabaseUrl, supabaseAnonKey, endpointId, endpointUrl, isCustom };
+}
+
+function getAccountServerUrl(botId = ACTIVE_BOT_ID) {
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return window.location.origin;
+  }
+  const perBotUrl = localStorage.getItem(`${STORAGE_URL_KEY}_${botId}`);
+  if (perBotUrl) return perBotUrl;
+
+  // Fallback ke URL global hanya jika akun ini tidak memakai Supabase kustom
+  const sb = getAccountSupabaseConfig(botId);
+  return sb.isCustom ? '' : (localStorage.getItem(STORAGE_URL_KEY) || '');
+}
+
+function setAccountServerUrl(botId, url) {
+  const cleanUrl = String(url || '').trim().replace(/\/+$/, '');
+  if (!cleanUrl) return;
+  try {
+    localStorage.setItem(`${STORAGE_URL_KEY}_${botId}`, cleanUrl);
+    if (botId === 'bot_utama') localStorage.setItem(STORAGE_URL_KEY, cleanUrl);
+  } catch (_) {}
+  if (botId === ACTIVE_BOT_ID) {
+    SERVER_URL = cleanUrl;
+  }
+}
+
+function getAccountServerSecret(botId = ACTIVE_BOT_ID) {
+  const perBotSecret = sessionStorage.getItem(`${STORAGE_SECRET_KEY}_${botId}`);
+  if (perBotSecret) return perBotSecret;
+
+  // Jika akun ini memakai Supabase kustom (server berbeda), jangan otomatis pinjam secret akun lain
+  const sb = getAccountSupabaseConfig(botId);
+  return sb.isCustom ? '' : (sessionStorage.getItem(STORAGE_SECRET_KEY) || '');
+}
+
+let SERVER_URL = getAccountServerUrl(ACTIVE_BOT_ID);
+let SERVER_SECRET = getAccountServerSecret(ACTIVE_BOT_ID);
 
 function ensureServerSecret() {
+  SERVER_SECRET = getAccountServerSecret(ACTIVE_BOT_ID);
   if (SERVER_SECRET) return SERVER_SECRET;
   if (secretPromptCancelled) throw new Error('API_SECRET belum dimasukkan. Muat ulang halaman untuk mencoba lagi.');
-  const value = window.prompt('Masukkan API_SECRET dari file .env server laptop:');
+
+  const value = window.prompt(`Masukkan API_SECRET untuk akun "${ACTIVE_BOT_ID}" (dari file .env server laptop):`);
   if (!value || !value.trim()) {
     secretPromptCancelled = true;
     throw new Error('API_SECRET belum dimasukkan.');
   }
+
   SERVER_SECRET = value.trim();
-  sessionStorage.setItem(STORAGE_SECRET_KEY, SERVER_SECRET);
+  sessionStorage.setItem(`${STORAGE_SECRET_KEY}_${ACTIVE_BOT_ID}`, SERVER_SECRET);
+
+  const sb = getAccountSupabaseConfig(ACTIVE_BOT_ID);
+  if (!sb.isCustom && !sessionStorage.getItem(STORAGE_SECRET_KEY)) {
+    sessionStorage.setItem(STORAGE_SECRET_KEY, SERVER_SECRET);
+  }
   return SERVER_SECRET;
 }
+
+async function syncServerUrlFromSupabase(botId = ACTIVE_BOT_ID) {
+  if (typeof updateSupabaseAccountBadge === 'function') {
+    updateSupabaseAccountBadge(botId);
+  }
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+
+  const sb = getAccountSupabaseConfig(botId);
+  if (!sb.endpointUrl || !sb.supabaseAnonKey) return;
+
+  try {
+    const supabaseHeaders = { apikey: sb.supabaseAnonKey };
+    if (sb.supabaseAnonKey.startsWith('eyJ')) {
+      supabaseHeaders.Authorization = `Bearer ${sb.supabaseAnonKey}`;
+    }
+    const res = await fetch(sb.endpointUrl, { headers: supabaseHeaders });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (botId !== ACTIVE_BOT_ID) return;
+
+    const latestUrl = String(rows?.[0]?.tunnel_url || '').trim().replace(/\/+$/, '');
+    if (latestUrl) {
+      const parsedUrl = new URL(latestUrl);
+      if (!['http:', 'https:'].includes(parsedUrl.protocol)) return;
+      const cleanOriginUrl = parsedUrl.origin + parsedUrl.pathname.replace(/\/$/, '');
+      if (cleanOriginUrl !== SERVER_URL) {
+        setAccountServerUrl(botId, cleanOriginUrl);
+      }
+    }
+  } catch (_) {}
+}
+
 const LEGACY_MODEL_MAP = {
   'qwen/qwen3-32b': 'openai/gpt-oss-120b',
   'qwen/qwen3.6-27b': 'openai/gpt-oss-120b',
@@ -1827,33 +2171,6 @@ const LEGACY_MODEL_MAP = {
 function normalizeAiModelValue(modelName) {
   const raw = String(modelName || '').trim().replace(/^models\//i, '');
   return LEGACY_MODEL_MAP[raw] || raw || 'openai/gpt-oss-120b';
-}
-
-
-
-async function syncServerUrlFromSupabase() {
-  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
-  if (!SUPABASE_ENDPOINT_URL || !SUPABASE_ANON_KEY) return;
-  try {
-    const supabaseHeaders = { apikey: SUPABASE_ANON_KEY };
-    // Key baru sb_publishable_* dikirim hanya melalui apikey.
-    // Header Bearer dipakai hanya untuk anon key legacy berbentuk JWT (eyJ...).
-    if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
-      supabaseHeaders.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
-    }
-    const res = await fetch(SUPABASE_ENDPOINT_URL, { headers: supabaseHeaders });
-    if (!res.ok) return;
-    const rows = await res.json();
-    const latestUrl = String(rows?.[0]?.tunnel_url || '').trim().replace(/\/+$/, '');
-    if (latestUrl) {
-      const parsedUrl = new URL(latestUrl);
-      if (!['http:', 'https:'].includes(parsedUrl.protocol)) return;
-      if (latestUrl !== SERVER_URL) {
-        SERVER_URL = parsedUrl.origin + parsedUrl.pathname.replace(/\/$/, '');
-        localStorage.setItem(STORAGE_URL_KEY, SERVER_URL);
-      }
-    }
-  } catch (_) {}
 }
 
 function appendBotQuery(endpoint) {
@@ -1906,6 +2223,7 @@ let bcHistoryRowsCache = [];
 let cachedReportMetrics = null;
 let isAiFormDirty = false;
 let isOffHoursDirty = false;
+let isBotFooterDirty = false;
 let isStoreFormDirty = false;
 let excludedNumbersList = [];
 let selectedExcludedSet = new Set();
@@ -2034,7 +2352,7 @@ function mountStoreVarToolbar(textareaId, previewBoxId = '') {
 }
 
 function refreshAllStoreLivePreviews() {
-  ['replyInput', 'followupReplyInput', 'offHoursReplyInput'].forEach((id) => {
+  ['replyInput', 'followupReplyInput', 'offHoursReplyInput', 'botFooterTextInput'].forEach((id) => {
     const el = document.getElementById(id);
     if (el && typeof el.refreshStorePreview === 'function') {
       el.refreshStorePreview();
@@ -2074,12 +2392,250 @@ function renderAiConnectedStoreBanner(containerId, cfg) {
     </div>`;
 }
 
+const SUBFEATURE_SESSION_KEY = 'wa_dashboard_subfeatures_v1';
+let adminQueueCache = [];
+let activeSubFeaturesMap = {};
+try {
+  activeSubFeaturesMap = JSON.parse(sessionStorage.getItem(SUBFEATURE_SESSION_KEY) || '{}') || {};
+} catch (_) {
+  activeSubFeaturesMap = {};
+}
+
+const TAB_SUBFEATURES = {
+  'tab-chat': {
+    title: '💬 Sub-Fitur Chat',
+    items: [
+      { id: 'all', icon: '📋', label: 'Tampilkan Semua Fitur' },
+      {
+        id: 'chat-history',
+        icon: '💬',
+        label: 'Riwayat Chat WA',
+        getBadge: () => {
+          const uniqueNums = new Set(rawLogsCache.map((l) => l.sender_number).filter(Boolean));
+          return uniqueNums.size > 0 ? { text: String(uniqueNums.size) } : null;
+        }
+      },
+      {
+        id: 'chat-queue',
+        icon: '📥',
+        label: 'Antrean Chat Admin',
+        getBadge: () => {
+          const waiting = adminQueueCache.filter((q) => q.needs_reply).length;
+          const total = adminQueueCache.length;
+          if (waiting > 0) return { text: `${waiting} tunggu`, variant: 'danger' };
+          return { text: String(total) };
+        }
+      },
+      {
+        id: 'chat-transfers',
+        icon: '⏳',
+        label: 'Bukti Transfer Ditahan',
+        getBadge: () => {
+          const count = pendingTransfersCache.length;
+          return count > 0 ? { text: String(count), variant: 'warn' } : { text: '0' };
+        }
+      }
+    ]
+  },
+  'tab-broadcast': {
+    title: '📣 Sub-Fitur Broadcast',
+    items: [
+      { id: 'all', icon: '📋', label: 'Tampilkan Semua Fitur' },
+      { id: 'bc-create', icon: '✍️', label: 'Buat Broadcast Baru' },
+      {
+        id: 'bc-history',
+        icon: '📊',
+        label: 'Daftar & Riwayat Broadcast',
+        getBadge: () => ({ text: String(bcCampaignsCache.length) })
+      }
+    ]
+  },
+  'tab-autoreply': {
+    title: '🤖 Sub-Fitur Auto-Reply',
+    items: [
+      { id: 'all', icon: '📋', label: 'Tampilkan Semua Fitur' },
+      {
+        id: 'ar-ai',
+        icon: '🧠',
+        label: 'Peran & Prompt AI',
+        getBadge: () =>
+          latestBotConfig?.ai_enabled
+            ? { text: 'AI Aktif' }
+            : { text: 'Manual' }
+      },
+      {
+        id: 'ar-footer',
+        icon: '🏷️',
+        label: 'Catatan Kaki Bot',
+        getBadge: () =>
+          latestBotConfig?.bot_footer_enabled
+            ? { text: 'Aktif' }
+            : { text: 'Off' }
+      },
+      { id: 'ar-offhours', icon: '🌙', label: 'Luar Jam Kerja' },
+      {
+        id: 'ar-groups',
+        icon: '📨',
+        label: 'Penerusan ke Grup WA',
+        getBadge: () => {
+          const activeCount = groupForwardTargets.filter((t) => t.enabled !== false).length;
+          return { text: String(activeCount) };
+        }
+      },
+      {
+        id: 'ar-excluded',
+        icon: '🚫',
+        label: 'Kontak Dikecualikan',
+        getBadge: () => {
+          const count = excludedNumbersList.length;
+          return count > 0 ? { text: String(count), variant: 'danger' } : { text: '0' };
+        }
+      },
+      { id: 'ar-rule-form', icon: '➕', label: 'Form Tambah/Edit Aturan' },
+      {
+        id: 'ar-rule-list',
+        icon: '📜',
+        label: 'Daftar Aturan Aktif',
+        getBadge: () => ({ text: String(currentRules.length) })
+      },
+      { id: 'ar-backup', icon: '📦', label: 'Backup & Import JSON' }
+    ]
+  },
+  'tab-store': {
+    title: '🏪 Sub-Fitur Data Toko',
+    items: [
+      { id: 'all', icon: '📋', label: 'Tampilkan Semua Fitur' },
+      { id: 'store-profile', icon: '🏪', label: 'Profil & Alamat Toko' },
+      { id: 'store-bank', icon: '🏦', label: 'Rekening Transfer Toko' },
+      { id: 'store-preview', icon: '📋', label: 'Pratinjau Kartu Toko' }
+    ]
+  },
+  'tab-reports': {
+    title: '📊 Sub-Fitur Laporan',
+    items: [
+      { id: 'all', icon: '📋', label: 'Tampilkan Semua Fitur' },
+      { id: 'rep-kpi', icon: '📈', label: 'Ringkasan KPI Chat' },
+      { id: 'rep-detail', icon: '⏱️', label: 'Durasi & Tabel Harian' }
+    ]
+  }
+};
+
+function getActiveSubFeature(tabId) {
+  const tabCfg = TAB_SUBFEATURES[tabId];
+  if (!tabCfg) return 'all';
+  const saved = activeSubFeaturesMap[tabId];
+  const isValid = tabCfg.items.some((item) => item.id === saved);
+  return isValid ? saved : 'all';
+}
+
+function applySubFeatureVisibility(tabId) {
+  const pane = document.getElementById(tabId);
+  if (!pane) return;
+
+  const selectedFeature = getActiveSubFeature(tabId);
+  const featureBlocks = pane.querySelectorAll('[data-feature]');
+
+  featureBlocks.forEach((el) => {
+    const featId = el.getAttribute('data-feature');
+
+    if (selectedFeature === 'all') {
+      if (featId === 'chat-queue') {
+        el.classList.toggle('hidden', adminQueueCache.length === 0);
+        return;
+      }
+      if (featId === 'chat-transfers') {
+        el.classList.toggle('hidden', pendingTransfersCache.length === 0);
+        return;
+      }
+      el.classList.remove('hidden');
+      return;
+    }
+
+    const isMatch = featId === selectedFeature;
+    el.classList.toggle('hidden', !isMatch);
+
+    if (isMatch && featId === 'chat-queue' && adminQueueCache.length === 0) {
+      const listEl = document.getElementById('pausedList');
+      if (listEl) {
+        listEl.innerHTML =
+          '<div style="padding: 14px; text-align: center; color: #64748b; font-size: 0.85rem; background: #fff; border-radius: 8px; border: 1px dashed #fed7aa;">Tidak ada chat yang sedang menunggu di antrean admin saat ini.</div>';
+      }
+    }
+
+    if (isMatch && featId === 'chat-transfers' && pendingTransfersCache.length === 0) {
+      const listEl = document.getElementById('heldTransfersList');
+      if (listEl) {
+        listEl.innerHTML =
+          '<div style="padding: 14px; text-align: center; color: #713f12; font-size: 0.85rem; background: #fff; border-radius: 8px; border: 1px dashed #fde047;">Tidak ada bukti transfer yang sedang ditahan saat ini.</div>';
+      }
+    }
+  });
+}
+
+function renderFeatureSidebar(tabId) {
+  const validTab = TAB_SUBFEATURES[tabId] ? tabId : 'tab-chat';
+  const cfg = TAB_SUBFEATURES[validTab];
+  const activeFeature = getActiveSubFeature(validTab);
+
+  const titleEl = document.getElementById('featureSidebarTitle');
+  const listEl = document.getElementById('featureSidebarList');
+  if (titleEl) titleEl.textContent = cfg.title;
+
+  if (listEl) {
+    listEl.innerHTML = cfg.items
+      .map((item) => {
+        const isActive = item.id === activeFeature;
+        const badgeObj = typeof item.getBadge === 'function' ? item.getBadge() : null;
+        const badgeClass = badgeObj?.variant ? `feature-side-badge ${badgeObj.variant}` : 'feature-side-badge';
+        const badgeHtml = badgeObj && badgeObj.text !== undefined
+          ? `<span class="${badgeClass}">${escapeHtml(badgeObj.text)}</span>`
+          : '';
+
+        return `
+          <button
+            type="button"
+            class="feature-side-btn ${isActive ? 'active' : ''}"
+            data-target="${escapeHtml(item.id)}"
+            onclick="selectSubFeature('${escapeHtml(validTab)}', '${escapeHtml(item.id)}')"
+          >
+            <span class="feature-side-btn-label">
+              <span>${item.icon}</span>
+              <span>${escapeHtml(item.label)}</span>
+            </span>
+            ${badgeHtml}
+          </button>`;
+      })
+      .join('');
+  }
+
+  applySubFeatureVisibility(validTab);
+}
+
+function selectSubFeature(tabId, featureId, shouldScroll = true) {
+  const validTab = TAB_SUBFEATURES[tabId] ? tabId : 'tab-chat';
+  activeSubFeaturesMap[validTab] = featureId || 'all';
+  try {
+    sessionStorage.setItem(SUBFEATURE_SESSION_KEY, JSON.stringify(activeSubFeaturesMap));
+  } catch (_) {}
+
+  renderFeatureSidebar(validTab);
+
+  if (shouldScroll && featureId && featureId !== 'all') {
+    const targetEl = document.querySelector(`#${validTab} [data-feature="${featureId}"]`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+
 function switchTab(tabId) {
   const validTabs = ['tab-chat', 'tab-broadcast', 'tab-autoreply', 'tab-store', 'tab-reports'];
   const targetId = validTabs.includes(tabId) ? tabId : 'tab-chat';
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== targetId));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === targetId));
   try { localStorage.setItem(ACTIVE_TAB_KEY, targetId); } catch (_) {}
+
+  renderFeatureSidebar(targetId);
 
   if ((targetId === 'tab-broadcast' || targetId === 'tab-autoreply') && !hasLoadedContactsOnce) {
   loadContacts(true);
@@ -2237,9 +2793,17 @@ function switchWhatsAppAccount(newBotId) {
   ACTIVE_BOT_ID = newBotId;
   try { localStorage.setItem(ACTIVE_BOT_KEY, ACTIVE_BOT_ID); } catch (_) {}
 
+  // Muat URL server, secret, dan badge Supabase milik akun WA yang dipilih
+  secretPromptCancelled = false;
+  SERVER_URL = getAccountServerUrl(ACTIVE_BOT_ID);
+  SERVER_SECRET = getAccountServerSecret(ACTIVE_BOT_ID);
+  updateSupabaseAccountBadge(ACTIVE_BOT_ID);
+
   isAiFormDirty = false;
   isOffHoursDirty = false;
   isStoreFormDirty = false;
+  isBotFooterDirty = false;
+  document.getElementById('botFooterUnsavedHint').style.display = 'none';
   document.getElementById('aiUnsavedHint').style.display = 'none';
   document.getElementById('offHoursUnsavedHint').style.display = 'none';
   document.getElementById('storeUnsavedHint').style.display = 'none';
@@ -2264,10 +2828,12 @@ function switchWhatsAppAccount(newBotId) {
   document.getElementById('waMessagesContainer').innerHTML =
     '<div class="wa-empty-state"><div style="font-size:2rem; margin-bottom:8px;">💬</div><div>Pilih salah satu nomor di sebelah kiri untuk melihat riwayat percakapan.</div></div>';
 
-  pollState(true).then(() => {
-    const activeTab = localStorage.getItem(ACTIVE_TAB_KEY);
-    if (activeTab === 'tab-reports') loadReports();
-    if (activeTab === 'tab-broadcast' || activeTab === 'tab-autoreply') loadContacts(true);
+ syncServerUrlFromSupabase(ACTIVE_BOT_ID).finally(() => {
+    pollState(true).then(() => {
+      const activeTab = localStorage.getItem(ACTIVE_TAB_KEY);
+      if (activeTab === 'tab-reports') loadReports();
+      if (activeTab === 'tab-broadcast' || activeTab === 'tab-autoreply') loadContacts(true);
+    });
   });
 }
 
@@ -2332,19 +2898,256 @@ async function submitAccountModal() {
   }
 }
 
-async function deleteCurrentAccount() {
-  if (ACTIVE_BOT_ID === 'bot_utama') return alert('Akun utama tidak dapat dihapus.');
-  const currentAcc = accountsCache.find(a => a.id === ACTIVE_BOT_ID);
-  const label = currentAcc?.name || ACTIVE_BOT_ID;
-  if (!confirm(`Hapus akun "${label}" (${ACTIVE_BOT_ID}) beserta seluruh sesi WA, aturan, dan riwayat chat-nya?`)) return;
+function cleanupLocalStorageForBot(botId) {
+  const cleanId = String(botId || '').trim();
+  if (!cleanId) return;
 
   try {
-    await apiFetch(`/api/accounts/${encodeURIComponent(ACTIVE_BOT_ID)}`, { method: 'DELETE' });
-    try { localStorage.removeItem(`${STORE_CACHE_PREFIX}${ACTIVE_BOT_ID}`); } catch (_) {}
-    switchWhatsAppAccount('bot_utama');
-  } catch (err) {
-    alert(`Gagal menghapus akun: ${err.message}`);
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && (key.endsWith(`_${cleanId}`) || key.includes(`:${cleanId}`))) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((key) => localStorage.removeItem(key));
+  } catch (_) {
+    // Abaikan jika akses localStorage dibatasi browser
   }
+}
+
+async function deleteCurrentAccount() {
+  const targetBotId = String(ACTIVE_BOT_ID || '').trim();
+  if (!targetBotId || targetBotId === 'bot_utama') {
+    const msg = 'Akun utama (bot_utama) tidak dapat dihapus.';
+    if (typeof showToast === 'function') showToast(msg, 'warning');
+    else alert(msg);
+    return;
+  }
+
+  const confirmed = confirm(
+    `Yakin ingin menghapus akun "${targetBotId}"?\nSesi WhatsApp, konfigurasi, dan data akun ini di server akan dihapus permanen.`
+  );
+  if (!confirmed) return;
+
+  const deleteBtn =
+    document.getElementById('btnDeleteAccount') ||
+    document.querySelector('[onclick*="deleteCurrentAccount"]');
+  const originalBtnHtml = deleteBtn ? deleteBtn.innerHTML : '';
+
+  if (deleteBtn) {
+    deleteBtn.disabled = true;
+    deleteBtn.innerHTML = 'Menghapus...';
+  }
+
+  try {
+    const endpoint = `/api/accounts/${encodeURIComponent(targetBotId)}`;
+    let result = null;
+
+    if (typeof apiFetch === 'function') {
+      result = await apiFetch(endpoint, { method: 'DELETE' });
+    } else {
+      const baseUrl = String(typeof SERVER_URL !== 'undefined' ? SERVER_URL : '').replace(/\/+$/, '');
+      const apiKey = typeof SERVER_SECRET !== 'undefined' && SERVER_SECRET
+        ? SERVER_SECRET
+        : (sessionStorage.getItem(`${STORAGE_SECRET_KEY}_${targetBotId}`) || sessionStorage.getItem(STORAGE_SECRET_KEY) || '');
+
+      const res = await fetch(`${baseUrl}${endpoint}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(apiKey ? { 'x-api-key': apiKey } : {})
+        }
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json()
+        : { ok: res.ok, error: await res.text() };
+
+      if (!res.ok || data?.ok === false) {
+        throw new Error(data?.error || `HTTP ${res.status}`);
+      }
+      result = data;
+    }
+
+    // Bersihkan cache lokal & sessionStorage yang terkait dengan akun yang dihapus
+    cleanupLocalStorageForBot(targetBotId);
+    try {
+      sessionStorage.removeItem(`${STORAGE_SECRET_KEY}_${targetBotId}`);
+      const savedAccounts = JSON.parse(localStorage.getItem('wa_accounts') || '[]');
+      if (Array.isArray(savedAccounts)) {
+        const filtered = savedAccounts.filter((acc) => acc && acc.id !== targetBotId);
+        localStorage.setItem('wa_accounts', JSON.stringify(filtered));
+      }
+    } catch (_) {
+      localStorage.removeItem('wa_accounts');
+    }
+
+    // Kembalikan akun aktif ke bot_utama menggunakan konstanta ACTIVE_BOT_KEY
+    ACTIVE_BOT_ID = 'bot_utama';
+    try {
+      localStorage.setItem(ACTIVE_BOT_KEY, 'bot_utama');
+    } catch (_) {}
+
+    // Pulihkan URL & secret server untuk bot_utama
+    secretPromptCancelled = false;
+    SERVER_URL = getAccountServerUrl('bot_utama');
+    SERVER_SECRET = getAccountServerSecret('bot_utama');
+    if (typeof updateSupabaseAccountBadge === 'function') {
+      updateSupabaseAccountBadge('bot_utama');
+    }
+
+    // Reset state & cache tampilan agar tidak membawa sisa data akun yang dihapus
+    isAiFormDirty = false;
+    isOffHoursDirty = false;
+    isStoreFormDirty = false;
+    isBotFooterDirty = false;
+    latestBotConfig = null;
+    window.currentBotConfig = null;
+    currentRules = [];
+    selectedChatNumber = null;
+    activeHistoryBroadcastId = null;
+    contactsCache = [];
+    rawLogsCache = [];
+    bcCampaignsCache = [];
+    bcHistoryRowsCache = [];
+    excludedNumbersList = [];
+    hasLoadedContactsOnce = false;
+    loadedRecipientsForBroadcastId = null;
+    latestHistorySyncState = null;
+
+    if (typeof resetRuleForm === 'function') resetRuleForm();
+
+    const successMsg = result?.message || `Akun "${targetBotId}" berhasil dihapus dari server.`;
+    if (typeof showToast === 'function') showToast(successMsg, 'success');
+    else alert(successMsg);
+
+    // Sinkronkan ulang endpoint & muat state terbaru untuk bot_utama
+    await syncServerUrlFromSupabase('bot_utama');
+    await pollState(true);
+  } catch (err) {
+    console.error('[DELETE_ACCOUNT] Gagal menghapus akun:', err);
+    const errMsg = `Gagal menghapus akun "${targetBotId}": ${err.message || err}`;
+    if (typeof showToast === 'function') showToast(errMsg, 'error');
+    else alert(errMsg);
+  } finally {
+    if (deleteBtn) {
+      deleteBtn.disabled = false;
+      deleteBtn.innerHTML = originalBtnHtml;
+    }
+  }
+}
+
+function updateSupabaseAccountBadge(botId = ACTIVE_BOT_ID) {
+  const pill = document.getElementById('sbAccountPill');
+  if (!pill) return;
+  const sb = getAccountSupabaseConfig(botId);
+  if (sb.isCustom) {
+    pill.className = 'sync-pill ai';
+    pill.textContent = `🗄️ Supabase Kustom (${sb.endpointId})`;
+  } else {
+    pill.className = 'sync-pill';
+    pill.textContent = `🗄️ Supabase Default (${sb.endpointId})`;
+  }
+}
+
+function openSupabaseAccountModal() {
+  const activeAcc = accountsCache.find((a) => a.id === ACTIVE_BOT_ID);
+  const label = activeAcc?.name || ACTIVE_BOT_ID;
+  const sb = getAccountSupabaseConfig(ACTIVE_BOT_ID);
+
+  document.getElementById('sbModalTitle').textContent = `🗄️ Supabase — ${label}`;
+  document.getElementById('sbModalSub').textContent = `Akun ID: ${ACTIVE_BOT_ID}`;
+  document.getElementById('sbUrlInput').value = sb.supabaseUrl || '';
+  document.getElementById('sbAnonKeyInput').value = sb.supabaseAnonKey || '';
+  document.getElementById('sbEndpointIdInput').value = sb.endpointId || 'utama';
+  document.getElementById('sbApiSecretInput').value = sessionStorage.getItem(`${STORAGE_SECRET_KEY}_${ACTIVE_BOT_ID}`) || '';
+
+  document.getElementById('supabaseAccountModal').classList.remove('hidden');
+}
+
+function closeSupabaseAccountModal() {
+  document.getElementById('supabaseAccountModal').classList.add('hidden');
+}
+
+async function saveSupabaseAccountSettings() {
+  const btn = document.getElementById('btnSaveSupabaseModal');
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Menyimpan...';
+
+  try {
+    const supabaseUrl = document.getElementById('sbUrlInput').value.trim().replace(/\/+$/, '');
+    const supabaseAnonKey = document.getElementById('sbAnonKeyInput').value.trim();
+    const endpointId = document.getElementById('sbEndpointIdInput').value.trim() || 'utama';
+    const apiSecret = document.getElementById('sbApiSecretInput').value.trim();
+
+    if (supabaseUrl) {
+      const parsed = new URL(supabaseUrl);
+      if (!['http:', 'https:'].includes(parsed.protocol)) {
+        throw new Error('URL Supabase harus diawali http:// atau https://');
+      }
+    }
+
+    const payload = { supabaseUrl, supabaseAnonKey, endpointId };
+    localStorage.setItem(`${SUPABASE_CACHE_PREFIX}${ACTIVE_BOT_ID}`, JSON.stringify(payload));
+
+    // Reset URL lama akun ini agar segera diambil ulang dari Supabase baru
+    localStorage.removeItem(`${STORAGE_URL_KEY}_${ACTIVE_BOT_ID}`);
+    SERVER_URL = getAccountServerUrl(ACTIVE_BOT_ID);
+
+    if (apiSecret) {
+      sessionStorage.setItem(`${STORAGE_SECRET_KEY}_${ACTIVE_BOT_ID}`, apiSecret);
+      SERVER_SECRET = apiSecret;
+      secretPromptCancelled = false;
+    } else {
+      sessionStorage.removeItem(`${STORAGE_SECRET_KEY}_${ACTIVE_BOT_ID}`);
+      SERVER_SECRET = getAccountServerSecret(ACTIVE_BOT_ID);
+    }
+
+    updateSupabaseAccountBadge(ACTIVE_BOT_ID);
+    await syncServerUrlFromSupabase(ACTIVE_BOT_ID);
+
+    // Opsional: kirim juga ke server backend jika server sudah terhubung (untuk cek transaksi/mutasi per akun)
+    if (SERVER_URL && SERVER_SECRET) {
+      try {
+        await apiFetch('/api/config', {
+          method: 'POST',
+          body: JSON.stringify({
+            bot_id: ACTIVE_BOT_ID,
+            supabase_url: supabaseUrl,
+            supabase_anon_key: supabaseAnonKey,
+            supabase_endpoint_id: endpointId
+          })
+        });
+      } catch (_) {}
+    }
+
+    closeSupabaseAccountModal();
+    await pollState(true);
+  } catch (err) {
+    alert(`Gagal menyimpan pengaturan Supabase: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
+}
+
+async function resetSupabaseAccountSettings() {
+  if (!confirm(`Kembalikan pengaturan Supabase akun "${ACTIVE_BOT_ID}" ke default dashboard-config.js?`)) return;
+  localStorage.removeItem(`${SUPABASE_CACHE_PREFIX}${ACTIVE_BOT_ID}`);
+  localStorage.removeItem(`${STORAGE_URL_KEY}_${ACTIVE_BOT_ID}`);
+  sessionStorage.removeItem(`${STORAGE_SECRET_KEY}_${ACTIVE_BOT_ID}`);
+
+  SERVER_URL = getAccountServerUrl(ACTIVE_BOT_ID);
+  SERVER_SECRET = getAccountServerSecret(ACTIVE_BOT_ID);
+  secretPromptCancelled = false;
+
+  updateSupabaseAccountBadge(ACTIVE_BOT_ID);
+  closeSupabaseAccountModal();
+  await syncServerUrlFromSupabase(ACTIVE_BOT_ID);
+  await pollState(true);
 }
 
 let isManualChatSyncing = false;
@@ -2634,48 +3437,6 @@ async function removeGroupForwardTarget(index) {
   }
 }
 
-function renderHeldTransfersCard(list) {
-  pendingTransfersCache = Array.isArray(list) ? list : [];
-  const card = document.getElementById('heldTransfersCard');
-  const badge = document.getElementById('heldTransferCountBadge');
-  const container = document.getElementById('heldTransfersList');
-  if (!card || !container) return;
-
-  if (pendingTransfersCache.length === 0) {
-    card.classList.add('hidden');
-    return;
-  }
-
-  card.classList.remove('hidden');
-  if (badge) badge.textContent = `${pendingTransfersCache.length} Ditahan`;
-
-  container.innerHTML = pendingTransfersCache
-    .map((item) => {
-      const nominalStr =
-        Number(item.detected_nominal || 0) > 0
-          ? `Rp ${Number(item.detected_nominal).toLocaleString('id-ID')}`
-          : 'Nominal tidak terbaca';
-      const timeStr = item.proof_time_ms ? formatWitaTime(item.proof_time_ms) : '-';
-      return `
-        <div class="paused-item" style="border-color: #fde047; background: #ffffff;">
-          <div>
-            <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">
-              ${escapeHtml(item.sender_name || 'Pelanggan')} (+${escapeHtml(item.sender_number)}) —
-              <span style="color: #b45309;">${escapeHtml(nominalStr)}</span>
-            </div>
-            <div style="font-size: 0.78rem; color: #475569; margin-top: 2px;">
-              Rekening Tujuan: <strong>${escapeHtml(item.matched_account_label || '-')}</strong> • Kirim pukul ${escapeHtml(timeStr)} WITA
-            </div>
-          </div>
-          <div style="display: flex; gap: 6px; align-items: center;">
-            ${item.media_url ? `<a href="${escapeHtml(SERVER_URL + item.media_url)}" target="_blank" class="wa-media-btn">🖼️ Lihat Bukti</a>` : ''}
-            <button type="button" class="danger sm" onclick="cancelHeldTransfer(${Number(item.id)})">Batalkan</button>
-          </div>
-        </div>
-      `;
-    })
-    .join('');
-}
 
 async function cancelHeldTransfer(id) {
   if (!confirm('Batalkan penahanan bukti transfer ini? Bukti transfer tidak akan dikirim otomatis ke grup.')) return;
@@ -2748,6 +3509,7 @@ async function pollState(force = false) {
     populateAiForm(cfg);
     populateOffHoursForm(cfg);
     populateExcludedForm(cfg);
+    populateBotFooterForm(cfg);
 
     // Sinkronisasi daftar grup WhatsApp & aturan multi-grup tujuan
     waGroupsCache = Array.isArray(data.groups) ? data.groups : [];
@@ -2768,6 +3530,7 @@ async function pollState(force = false) {
     mountStoreVarToolbar('aiRuntimePromptInput');
     mountStoreVarToolbar('aiBusinessKnowledgeInput');
     mountStoreVarToolbar('bcMessageInput');
+    mountStoreVarToolbar('botFooterTextInput', 'botFooterLivePreview');
     renderAiConnectedStoreBanner('aiConnectedStoreBanner', cfg);
     refreshAllStoreLivePreviews();
 
@@ -2777,10 +3540,14 @@ async function pollState(force = false) {
 
     bcCampaignsCache = data.broadcasts || [];
     renderBroadcasts();
-  } catch (err) {
+ } catch (err) {
+    const currentActiveTab = localStorage.getItem(ACTIVE_TAB_KEY) || 'tab-chat';
+    renderFeatureSidebar(currentActiveTab);
     if (requestedBotId !== ACTIVE_BOT_ID) return;
     consecutivePollFailures++;
-    await syncServerUrlFromSupabase();
+    if (consecutivePollFailures === 1 || consecutivePollFailures % 10 === 0) {
+      await syncServerUrlFromSupabase();
+    }
     if (consecutivePollFailures >= 2) {
       badge.style.color = '#f87171';
       badge.textContent = `Gagal terhubung: ${err.message}`;
@@ -2997,10 +3764,11 @@ function injectStoreToAiKnowledge() {
     knowledgeEl.value = existing ? `${newBlock}\n\n${existing}` : newBlock;
   }
 
-  markAiFormDirty();
+markAiFormDirty();
   document.getElementById('aiEnabledCheck').checked = true;
-updateAiLiveBadge();
+  updateAiLiveBadge();
   switchTab('tab-autoreply');
+  selectSubFeature('tab-autoreply', 'ar-ai', false);
   knowledgeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   alert('Variabel Data Toko berhasil disisipkan ke kolom Pengetahuan Bisnis AI. Klik "Simpan Pengaturan AI" untuk menerapkan.');
 }
@@ -3094,6 +3862,8 @@ function buildExportBundleObject() {
       ai_runtime_prompt: document.getElementById('aiRuntimePromptInput').value.trim(),
       ai_business_knowledge: document.getElementById('aiBusinessKnowledgeInput').value.trim(),
       admin_assist_policy: assistPolicy,
+      bot_footer_enabled: document.getElementById('botFooterEnabledCheck').checked,
+bot_footer_text: document.getElementById('botFooterTextInput').value.trim(),
       admin_mode_assist: assistPolicy !== 'off'
     };
   }
@@ -3301,6 +4071,10 @@ async function executeImportRules() {
       if (ac.ai_business_knowledge !== undefined) {
         configPatch.ai_business_knowledge = autoConvertStoreTextToVars(ac.ai_business_knowledge, latestBotConfig);
       }
+      if (ac.bot_footer_enabled !== undefined) configPatch.bot_footer_enabled = Boolean(ac.bot_footer_enabled);
+if (ac.bot_footer_text !== undefined) {
+  configPatch.bot_footer_text = autoConvertStoreTextToVars(ac.bot_footer_text, latestBotConfig);
+}
       if (ac.admin_assist_policy !== undefined) {
         configPatch.admin_assist_policy = ac.admin_assist_policy;
         configPatch.admin_mode_assist = ac.admin_assist_policy !== 'off';
@@ -3411,21 +4185,30 @@ async function executeImportRules() {
 // ANTREAN ADMIN & RIWAYAT CHAT PER NOMOR
 // ============================================================================
 function renderAdminQueue(queue) {
+  adminQueueCache = Array.isArray(queue) ? queue : [];
   const card = document.getElementById('pausedCard');
   const listEl = document.getElementById('pausedList');
-  const waitingCount = queue.filter(q => q.needs_reply).length;
+  const waitingCount = adminQueueCache.filter(q => q.needs_reply).length;
 
   const tabBadge = document.getElementById('tabChatBadge');
   tabBadge.textContent = waitingCount;
   tabBadge.classList.toggle('hidden', waitingCount === 0);
 
-  if (queue.length === 0) {
-    card.classList.add('hidden');
+  const isFocused = getActiveSubFeature('tab-chat') === 'chat-queue';
+  document.getElementById('waitingCountBadge').textContent = `${waitingCount} Menunggu`;
+
+  if (adminQueueCache.length === 0) {
+    if (isFocused) {
+      card.classList.remove('hidden');
+      listEl.innerHTML =
+        '<div style="padding: 14px; text-align: center; color: #64748b; font-size: 0.85rem; background: #fff; border-radius: 8px; border: 1px dashed #fed7aa;">Tidak ada chat yang sedang menunggu di antrean admin saat ini.</div>';
+    } else {
+      card.classList.add('hidden');
+    }
     return;
   }
 
   card.classList.remove('hidden');
-  document.getElementById('waitingCountBadge').textContent = `${waitingCount} Menunggu`;
 
   listEl.innerHTML = queue.map(item => {
     const cleanPhone = (item.phone || '').replace(/\D/g, '');
@@ -4724,12 +5507,13 @@ async function applyExcludedModalSelection() {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const modals = [
-      ['exportRulesModal', closeExportRulesModal],
-      ['importRulesModal', closeImportRulesModal],
-      ['accountModal', closeAccountModal],
-      ['mediaPreviewModal', closeMediaPreviewModal],
-      ['excludedContactModal', closeExcludedContactModal]
-    ];
+  ['supabaseAccountModal', closeSupabaseAccountModal],
+  ['exportRulesModal', closeExportRulesModal],
+  ['importRulesModal', closeImportRulesModal],
+  ['accountModal', closeAccountModal],
+  ['mediaPreviewModal', closeMediaPreviewModal],
+  ['excludedContactModal', closeExcludedContactModal]
+];
     for (const [id, closeFn] of modals) {
       const el = document.getElementById(id);
       if (el && !el.classList.contains('hidden')) {
@@ -4862,6 +5646,110 @@ document.getElementById('btnSaveOffHours').addEventListener('click', async (e) =
   }
 });
 
+const BOT_FOOTER_PRESETS = {
+  handover_hint:
+    '🤖 _Pesan ini dibalas otomatis oleh Bot {nama_toko}. Ketik *4* jika ingin terhubung langsung dengan Admin._',
+  short_badge:
+    '🤖 _Balasan otomatis oleh Bot {nama_toko}_',
+  role_badge:
+    '🤖 _{peran_bot} Otomatis • {nama_toko} (Balasan tanpa label ini dikirim langsung oleh Admin)_'
+};
+
+function updateBotFooterLivePill() {
+  const enabled = Boolean(document.getElementById('botFooterEnabledCheck')?.checked);
+  const fieldsBox = document.getElementById('botFooterFieldsBox');
+  const pill = document.getElementById('botFooterLiveStatusPill');
+
+  if (fieldsBox) fieldsBox.classList.toggle('hidden', !enabled);
+  if (!pill) return;
+
+  if (enabled) {
+    pill.className = 'sync-pill ok';
+    pill.textContent = '🟢 Aktif';
+  } else {
+    pill.className = 'sync-pill';
+    pill.textContent = '⚪ Nonaktif';
+  }
+}
+
+function markBotFooterDirty() {
+  isBotFooterDirty = true;
+  const hint = document.getElementById('botFooterUnsavedHint');
+  if (hint) hint.style.display = 'inline';
+  updateBotFooterLivePill();
+}
+
+function applyBotFooterPreset() {
+  const key = document.getElementById('botFooterPresetSelect')?.value || 'handover_hint';
+  const input = document.getElementById('botFooterTextInput');
+  if (!input) return;
+  input.value = BOT_FOOTER_PRESETS[key] || BOT_FOOTER_PRESETS.handover_hint;
+  markBotFooterDirty();
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function populateBotFooterForm(cfg) {
+  if (isBotFooterDirty) {
+    updateBotFooterLivePill();
+    return;
+  }
+
+  const checkEl = document.getElementById('botFooterEnabledCheck');
+  const textEl = document.getElementById('botFooterTextInput');
+  if (!checkEl || !textEl) return;
+
+  checkEl.checked = Boolean(cfg.bot_footer_enabled);
+  if (document.activeElement !== textEl) {
+    textEl.value = cfg.bot_footer_text || BOT_FOOTER_PRESETS.handover_hint;
+    if (typeof textEl.refreshStorePreview === 'function') {
+      textEl.refreshStorePreview();
+    }
+  }
+  updateBotFooterLivePill();
+}
+
+async function saveBotFooterConfig(btnEl) {
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Menyimpan...';
+  }
+
+  try {
+    const enabled = Boolean(document.getElementById('botFooterEnabledCheck')?.checked);
+    const textEl = document.getElementById('botFooterTextInput');
+    const cleanFooter = autoConvertStoreTextToVars(
+      (textEl?.value || '').trim() || BOT_FOOTER_PRESETS.handover_hint,
+      latestBotConfig
+    );
+    if (textEl) textEl.value = cleanFooter;
+
+    await apiFetch('/api/config', {
+      method: 'POST',
+      body: JSON.stringify({
+        bot_id: ACTIVE_BOT_ID,
+        bot_footer_enabled: enabled,
+        bot_footer_text: cleanFooter
+      })
+    });
+
+    isBotFooterDirty = false;
+    const hint = document.getElementById('botFooterUnsavedHint');
+    if (hint) hint.style.display = 'none';
+    refreshAllStoreLivePreviews();
+    updateBotFooterLivePill();
+    alert('Pengaturan catatan kaki balasan bot berhasil disimpan!');
+    pollState(true);
+  } catch (err) {
+    alert(`Gagal menyimpan catatan kaki bot: ${err.message}`);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText;
+    }
+  }
+}
+
 function toggleRuleFormVisibility() {
   const isDef = document.getElementById('isDefaultCheck').checked;
   document.getElementById('keywordFieldsGrid').classList.toggle('hidden', isDef);
@@ -4912,8 +5800,10 @@ function startEditRule(id) {
   document.getElementById('ruleTargetRoleSelect').value = r.target_role || 'all';
   toggleRuleFormVisibility();
   refreshAllStoreLivePreviews();
+  selectSubFeature('tab-autoreply', 'ar-rule-form', false);
   document.getElementById('ruleFormCard').scrollIntoView({ behavior: 'smooth' });
 }
+
 
 document.getElementById('btnAddRule').addEventListener('click', async (e) => {
   const cleanReply = autoConvertStoreTextToVars(
@@ -5174,6 +6064,264 @@ async function loadReports() {
   }
 }
 
+// Pastikan tidak ada interval polling otomatis ke Supabase dari browser
+if (window.__supabaseAutoPollTimer) {
+  clearInterval(window.__supabaseAutoPollTimer);
+  window.__supabaseAutoPollTimer = null;
+}
+
+function getActiveSupabaseBotId() {
+  return String(
+    window.currentBotId ||
+    window.selectedBotId ||
+    localStorage.getItem('activeBotId') ||
+    localStorage.getItem('selectedBotId') ||
+    'bot_utama'
+  ).trim() || 'bot_utama';
+}
+
+function formatSupabaseSyncedTime(isoString) {
+  if (!isoString) return 'Belum pernah';
+  const dateObj = new Date(isoString);
+  if (Number.isNaN(dateObj.getTime())) return String(isoString);
+
+  return dateObj.toLocaleString('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+}
+
+// Panggil fungsi ini di dalam pollState() saat menerima payload /api/state lokal
+function renderSupabaseSyncTimestamp(stateData) {
+  const labelEl = document.getElementById('sbLastSyncedText');
+  if (!labelEl) return;
+
+  const activeId = getActiveSupabaseBotId();
+  const botCfg =
+    stateData?.configs?.[activeId] ||
+    stateData?.accounts?.find((a) => a.id === activeId)?.config ||
+    stateData?.config ||
+    {};
+
+  const rawTimestamp =
+    botCfg.last_synced_at ||
+    stateData?.last_synced_at ||
+    localStorage.getItem(`sb_last_synced_${activeId}`) ||
+    '';
+
+  labelEl.textContent = formatSupabaseSyncedTime(rawTimestamp);
+}
+
+// Dijalankan HANYA ketika tombol "Sinkronkan Supabase" diklik
+function escapeHtmlSafe(raw) {
+  return String(raw ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function resolveMediaFullUrl(rawUrl) {
+  const cleanUrl = String(rawUrl || '').trim();
+  if (!cleanUrl) return '';
+
+  // Biarkan URL absolut, data URI, atau blob URI apa adanya
+  if (
+    /^https?:\/\//i.test(cleanUrl) ||
+    cleanUrl.startsWith('data:') ||
+    cleanUrl.startsWith('blob:')
+  ) {
+    return cleanUrl;
+  }
+
+  const configuredBase = String(
+    typeof SERVER_URL !== 'undefined' && SERVER_URL
+      ? SERVER_URL
+      : (localStorage.getItem('wa_server_url') || window.location.origin)
+  ).replace(/\/+$/, '');
+
+  const normalizedPath = cleanUrl.startsWith('/') ? cleanUrl : `/${cleanUrl}`;
+  return `${configuredBase}${normalizedPath}`;
+}
+
+function renderHeldTransfersCard(transfersInput = []) {
+  const transfers = Array.isArray(transfersInput)
+    ? transfersInput
+    : Array.isArray(transfersInput?.items)
+      ? transfersInput.items
+      : Array.isArray(transfersInput?.transfers)
+        ? transfersInput.transfers
+        : [];
+
+  // Sinkronkan state global agar kartu & badge sidebar muncul otomatis
+  pendingTransfersCache = transfers;
+  const card = document.getElementById('heldTransfersCard');
+  const countBadge = document.getElementById('heldTransferCountBadge');
+  const container = document.getElementById('heldTransfersList');
+
+  if (countBadge) countBadge.textContent = `${transfers.length} Ditahan`;
+  if (!container) return;
+
+  const isFocused = getActiveSubFeature('tab-chat') === 'chat-transfers';
+  if (transfers.length === 0) {
+    if (card) card.classList.toggle('hidden', !isFocused);
+    container.innerHTML =
+      '<div style="padding: 14px; text-align: center; color: #713f12; font-size: 0.85rem; background: #fff; border-radius: 8px; border: 1px dashed #fde047;">Tidak ada bukti transfer yang sedang ditahan saat ini.</div>';
+    return;
+  }
+
+  if (card) card.classList.remove('hidden');
+
+  container.innerHTML = transfers.map((t) => {
+    const itemId = String(t.id ?? t.transfer_id ?? '').trim();
+    const safeIdAttr = escapeHtml(itemId);
+    const senderLabel = escapeHtml(t.sender_name || t.sender || t.phone || 'Pelanggan');
+    const noteText = escapeHtml(t.note || t.caption || t.bank_info || '');
+    const nominal = Number(t.amount ?? t.nominal ?? 0);
+    const formattedNominal = Number.isFinite(nominal) && nominal > 0
+      ? `Rp ${nominal.toLocaleString('id-ID')}`
+      : 'Nominal belum terdeteksi';
+
+    const rawTime = String(t.created_at || t.incoming_at || '').trim();
+    const timeLabel = rawTime ? `${formatWitaTime(rawTime)} WITA` : '';
+
+    const rawMedia = t.media_url || t.image_url || t.proof_url || t.file_url || '';
+    const fullMediaUrl = resolveMediaFullUrl(rawMedia);
+    const safeMediaUrl = escapeHtml(fullMediaUrl);
+
+    const mediaBlock = fullMediaUrl
+      ? `
+        <div style="margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <img
+            src="${safeMediaUrl}"
+            alt="Bukti Transfer"
+            loading="lazy"
+            style="width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; cursor: pointer;"
+            onclick="openMediaPreview('${safeMediaUrl}', 'Bukti Transfer - ${senderLabel}', 'image')"
+          />
+          <button type="button" class="wa-media-btn" onclick="openMediaPreview('${safeMediaUrl}', 'Bukti Transfer - ${senderLabel}', 'image')">
+            🔍 Lihat Bukti Transfer
+          </button>
+        </div>`
+      : '<div style="margin-top: 4px; font-size: 0.78rem; color: #b45309;">Lampiran gambar tidak tersedia</div>';
+
+    return `
+      <div class="paused-item" style="border-color: #fde047; background: #ffffff;">
+        <div style="flex: 1; min-width: 220px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <strong>${senderLabel}</strong>
+            <span class="badge-default">${formattedNominal}</span>
+            ${timeLabel ? `<small style="color: #64748b;">• ${escapeHtml(timeLabel)}</small>` : ''}
+          </div>
+          ${noteText ? `<div class="msg-preview" style="border-color: #fef08a;">${noteText}</div>` : ''}
+          ${mediaBlock}
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="sm" onclick="resolveHeldTransfer('${safeIdAttr}', 'approve')">✅ Setujui & Teruskan</button>
+          <button type="button" class="danger sm" onclick="resolveHeldTransfer('${safeIdAttr}', 'reject')">❌ Tolak</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function resolveHeldTransfer(id, action) {
+  const label = action === 'approve' ? 'menyetujui dan meneruskan' : 'menolak';
+  if (!confirm(`Yakin ingin ${label} bukti transfer ini?`)) return;
+  try {
+    await apiFetch(`/api/pending-transfers/${encodeURIComponent(id)}/${action}`, {
+      method: 'POST',
+      body: JSON.stringify({ bot_id: ACTIVE_BOT_ID })
+    });
+    await pollState(true);
+  } catch (err) {
+    alert(`Gagal memproses bukti transfer: ${err.message}`);
+  }
+}
+
+async function triggerManualSupabaseSync(triggerBtn = null) {
+  const cleanBotId = String(
+    typeof ACTIVE_BOT_ID !== 'undefined' && ACTIVE_BOT_ID
+      ? ACTIVE_BOT_ID
+      : (localStorage.getItem('active_bot_id') || 'bot_utama')
+  ).trim();
+
+  const syncBtn =
+    triggerBtn ||
+    document.getElementById('btnManualSupabaseSync') ||
+    document.querySelector('[onclick*="triggerManualSupabaseSync"]');
+  const originalHtml = syncBtn ? syncBtn.innerHTML : '';
+
+  if (syncBtn) {
+    syncBtn.disabled = true;
+    syncBtn.innerHTML = 'Menyinkronkan...';
+  }
+
+  try {
+    const endpoint = `/api/supabase/sync?bot_id=${encodeURIComponent(cleanBotId)}`;
+    let data = null;
+
+    if (typeof apiFetch === 'function') {
+      data = await apiFetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify({ bot_id: cleanBotId })
+      });
+    } else {
+      const baseUrl = String(
+        typeof SERVER_URL !== 'undefined' && SERVER_URL
+          ? SERVER_URL
+          : (localStorage.getItem('wa_server_url') || window.location.origin)
+      ).replace(/\/+$/, '');
+      const apiKey = typeof API_KEY !== 'undefined' && API_KEY
+        ? API_KEY
+        : (localStorage.getItem('wa_api_key') || localStorage.getItem('api_key') || '');
+
+      const res = await fetch(`${baseUrl}${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(apiKey ? { 'x-api-key': apiKey } : {})
+        },
+        body: JSON.stringify({ bot_id: cleanBotId })
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      const parsed = contentType.includes('application/json')
+        ? await res.json()
+        : { ok: res.ok, error: await res.text() };
+
+      if (!res.ok || parsed?.ok === false) {
+        throw new Error(parsed?.error || `HTTP ${res.status}`);
+      }
+      data = parsed;
+    }
+
+    const successText = data?.message || `Sinkronisasi Supabase (${cleanBotId}) selesai!`;
+    if (typeof showToast === 'function') showToast(successText, 'success');
+    else alert(successText);
+
+    if (typeof loadSupabaseMirrorStatus === 'function') {
+      await loadSupabaseMirrorStatus();
+    } else if (typeof loadAllData === 'function') {
+      await loadAllData();
+    }
+  } catch (err) {
+    console.error('[SUPABASE_SYNC] Gagal sinkronisasi manual:', err);
+    const errText = `Gagal sinkronisasi Supabase: ${err.message || err}`;
+    if (typeof showToast === 'function') showToast(errText, 'error');
+    else alert(errText);
+  } finally {
+    if (syncBtn) {
+      syncBtn.disabled = false;
+      syncBtn.innerHTML = originalHtml;
+    }
+  }
+}
+
 function renderDurationBuckets() {
   if (!cachedReportMetrics) return;
   const scope = document.getElementById('durationScopeSelect').value;
@@ -5198,13 +6346,13 @@ function renderDurationBuckets() {
 }
 
 // Inisialisasi awal
+// Inisialisasi awal
 const savedTab = localStorage.getItem(ACTIVE_TAB_KEY);
-if (savedTab) {
-  const validTabs = ['tab-chat', 'tab-broadcast', 'tab-autoreply', 'tab-store', 'tab-reports'];
-  const targetId = validTabs.includes(savedTab) ? savedTab : 'tab-chat';
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== targetId));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === targetId));
-}
+const validTabs = ['tab-chat', 'tab-broadcast', 'tab-autoreply', 'tab-store', 'tab-reports'];
+const initialTargetTab = validTabs.includes(savedTab) ? savedTab : 'tab-chat';
+document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== initialTargetTab));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === initialTargetTab));
+renderFeatureSidebar(initialTargetTab);
 
 syncServerUrlFromSupabase().finally(async () => {
   await pollState(true);
@@ -5219,6 +6367,7 @@ document.getElementById('waMessagesContainer').addEventListener('scroll', functi
 });
 
 setInterval(pollState, 3000);
+
 </script>
 </body>
 </html>
