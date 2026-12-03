@@ -20,7 +20,7 @@ function getAccountSupabaseConfig(botId = window.AppState.ACTIVE_BOT_ID) {
       }
     }
   } catch (_) {}
-  return { url: '', anonKey: '', isCustom: false };
+  return { url: window.DEFAULT_SUPABASE_URL || '', anonKey: window.DEFAULT_SUPABASE_ANON_KEY || '', isCustom: false };
 }
 
 function getAccountServerUrl(botId = window.AppState.ACTIVE_BOT_ID) {
@@ -263,29 +263,14 @@ async function syncServerUrlFromSupabase() {
   };
 
   try {
-    const res = await fetch(
-      `${baseUrl}/rest/v1/wa_bot_config?id=eq.${encodeURIComponent(state.ACTIVE_BOT_ID)}&select=server_url`,
-      { headers: authHeaders }
-    );
-    if (res.ok) {
-      const rows = await res.json();
-      const remoteUrl = String(rows?.[0]?.server_url || '').trim();
-      if (remoteUrl) {
-        setAccountServerUrl(state.ACTIVE_BOT_ID, remoteUrl);
-        return state.SERVER_URL;
-      }
-    }
-  } catch (_) {}
-
-  try {
     const endpointId = state.latestBotConfig?.supabase_endpoint_id || 'utama';
     const resEp = await fetch(
-      `${baseUrl}/rest/v1/wa_server_endpoint?id=eq.${encodeURIComponent(endpointId)}&select=server_url,url`,
+      `${baseUrl}/rest/v1/wa_server_endpoint?id=eq.${encodeURIComponent(endpointId)}&select=tunnel_url`,
       { headers: authHeaders }
     );
     if (resEp.ok) {
       const rowsEp = await resEp.json();
-      const epUrl = String(rowsEp?.[0]?.server_url || rowsEp?.[0]?.url || '').trim();
+      const epUrl = String(rowsEp?.[0]?.tunnel_url || '').trim();
       if (epUrl) {
         setAccountServerUrl(state.ACTIVE_BOT_ID, epUrl);
       }
