@@ -273,9 +273,15 @@ async function syncServerUrlFromSupabase() {
       const epUrl = String(rowsEp?.[0]?.tunnel_url || '').trim();
       if (epUrl) {
         setAccountServerUrl(state.ACTIVE_BOT_ID, epUrl);
+      } else {
+        console.warn(`[Supabase] Baris wa_server_endpoint id="${endpointId}" kosong atau terblokir policy RLS SELECT.`);
       }
+    } else {
+      console.warn(`[Supabase] Gagal membaca wa_server_endpoint (HTTP ${resEp.status}).`);
     }
-  } catch (_) {}
+  } catch (err) {
+    console.warn('[Supabase] Error sinkronisasi tunnel_url:', err);
+  }
 
   return state.SERVER_URL;
 }
